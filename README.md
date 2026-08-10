@@ -1,85 +1,184 @@
 # Umama Wahab — Portfolio
 
-A single-page portfolio (Hero → About → Experience → Education → Projects → Contact) with individual case study pages per project, built with **Next.js, React, and Tailwind CSS**, exported as a fully static site.
+A personal portfolio built to showcase my work, experience, education, and projects as a Software Engineering student.
 
-Design system: warm editorial palette (bone white, oat beige, terracotta, sage), Fraunces + IBM Plex Sans/Mono typography, restrained fade-in-only motion.
+The site features a warm editorial visual system, responsive layouts, individual project case studies, and subtle motion designed to keep the interface clean and focused.
+
+
 
 ---
 
-## 1. Install dependencies
+## Tech Stack
 
-You'll need [Node.js](https://nodejs.org) 18 or newer installed.
+* **Next.js 14** — App Router & static export
+* **React 18**
+* **TypeScript**
+* **Tailwind CSS**
+* **Framer Motion**
+* **Vercel** — deployment
+
+---
+
+## What's Included
+
+* Personal introduction and profile
+* About & skills
+* Work experience
+* Education
+* Selected projects
+* Individual project case studies
+* Resume
+* Contact information
+* Responsive design
+* Subtle fade-in animations
+* Static-site generation
+
+---
+
+## Projects
+
+The portfolio includes case studies for my selected projects, covering areas such as:
+
+* Full-stack web applications
+* E-commerce interfaces
+* UI/UX projects
+* Social platforms
+* Interactive web experiences
+
+Project information is maintained in:
+
+```text
+lib/projects.ts
+```
+
+---
+
+## Project Structure
+
+```text
+portfolio-next/
+├── app/
+│   ├── projects/
+│   │   └── [slug]/
+│   ├── layout.tsx
+│   └── page.tsx
+│
+├── components/
+│   ├── About.tsx
+│   ├── Contact.tsx
+│   ├── Education.tsx
+│   ├── Experience.tsx
+│   ├── Hero.tsx
+│   ├── Projects.tsx
+│   └── Footer.tsx
+│
+├── lib/
+│   └── projects.ts
+│
+├── public/
+│   ├── assets/
+│   └── projects/
+│
+├── .github/
+│   └── workflows/
+│
+├── package.json
+└── README.md
+```
+
+---
+
+## Running Locally
+
+Clone the repository:
+
+```bash
+git clone https://github.com/umama-wahab/umama-portfolio.git
+cd umama-portfolio
+```
+
+Install dependencies:
 
 ```bash
 npm install
 ```
 
-## 2. Run locally
+Start the development server:
 
 ```bash
 npm run dev
 ```
 
-Then open `http://localhost:3000`.
+Open:
 
-## 3. Build for production
+```text
+http://localhost:3000
+```
+
+---
+
+## Production Build
+
+Create a production build with:
 
 ```bash
 npm run build
 ```
 
-This generates a fully static site in the `out/` folder (via Next.js's static export) — no server required.
-
-## 4. Deploy to GitHub Pages
-
-**Option A — automatic (recommended):** this repo already includes `.github/workflows/deploy.yml`, a GitHub Actions workflow that builds and deploys automatically on every push to `main`.
-
-1. Push this project to a GitHub repository.
-2. In the repo, go to **Settings → Pages**, and under **Build and deployment → Source**, choose **GitHub Actions**.
-3. Push to `main` (or run the workflow manually from the **Actions** tab). The site will publish automatically.
-
-**If your repository is *not* named `<your-username>.github.io`** (i.e. it's a project page, not a user page), your site will be served from a subpath like `https://<username>.github.io/<repo-name>/`. To make links resolve correctly:
-
-- Open `.github/workflows/deploy.yml` and uncomment the `NEXT_PUBLIC_BASE_PATH` line, setting it to `/<repo-name>`.
-
-**Option B — manual build:**
-
-```bash
-NEXT_PUBLIC_BASE_PATH=/your-repo-name npm run build
-```
-
-Then push the contents of the `out/` folder to a `gh-pages` branch (or configure Pages to serve from `/out` on your chosen branch).
+The project is configured for static export and can be deployed to platforms such as Vercel, Netlify, or GitHub Pages.
 
 ---
 
-## Editing content
+## Updating Content
 
-Everything below is plain text/data — no need to touch styling to update content.
+Most portfolio content can be updated without changing the overall design.
 
-| What | Where |
-|---|---|
-| Hero headline, intro | `components/Hero.tsx` |
-| Bio + skills list | `components/About.tsx` |
-| Work experience | `components/Experience.tsx` |
-| Education / CGPA | `components/Education.tsx` |
-| Project data (all 6 projects, case study copy) | `lib/projects.ts` |
-| Contact links | `components/Contact.tsx` and `components/Footer.tsx` |
-| Page titles / SEO metadata | `app/layout.tsx` (site-wide) and `app/projects/[slug]/page.tsx` (per project) |
+| Content              | Location                       |
+| -------------------- | ------------------------------ |
+| Hero                 | `components/Hero.tsx`          |
+| About & skills       | `components/About.tsx`         |
+| Experience           | `components/Experience.tsx`    |
+| Education            | `components/Education.tsx`     |
+| Projects             | `lib/projects.ts`              |
+| Contact              | `components/Contact.tsx`       |
+| Footer               | `components/Footer.tsx`        |
+| Site metadata        | `app/layout.tsx`               |
+| Project case studies | `app/projects/[slug]/page.tsx` |
+| Resume               | `public/assets/`               |
 
-## Adding real project screenshots
+---
 
-Each project card and case study page currently shows a placeholder preview block. To add real screenshots:
+## Design
 
-1. Add your image files to `public/projects/` (e.g. `public/projects/orbit.png`).
-2. In `components/Projects.tsx` and `app/projects/[slug]/page.tsx`, replace the placeholder `<div>` (search for `preview`) with an `<img>` or Next.js `<Image>` tag pointing to `/projects/orbit.png`, etc.
+The visual direction is based on a warm editorial palette with:
 
-## Replacing the resume
+* Bone white
+* Oat beige
+* Terracotta
+* Sage
+* Dark ink tones
 
-Swap `public/assets/umama-wahab-resume.pdf` with a new file of the same name — every "Resume" link across the site points to that exact path, so no other changes are needed.
+Typography combines **Fraunces** with **IBM Plex Sans/Mono**, with restrained motion and minimal visual distractions.
 
-## Tech stack
+---
 
-- Next.js 14 (App Router, static export)
-- React 18
-- Tailwind CSS
-- No backend, no database — fully static, deployable anywhere that serves static files (GitHub Pages, Vercel, Netlify, etc.)
+## Deployment
+
+The portfolio is deployed through **Vercel** and can also be exported as a static site.
+
+Every update pushed to the `main` branch can be connected to an automatic deployment workflow.
+
+---
+
+## About
+
+**Umama Wahab**
+Software Engineering Student · NUST
+
+Interested in building thoughtful interfaces and the systems that power them.
+
+* GitHub: [@umama-wahab](https://github.com/umama-wahab)
+
+
+---
+
